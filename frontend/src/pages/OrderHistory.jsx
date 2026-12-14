@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import API_URL from "../api";
 
 function OrderHistory() {
   const { token } = useAuth();
@@ -17,7 +18,7 @@ function OrderHistory() {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/orders/${orderId}/cancel`,
+      `${API_URL}/api/orders/${orderId}/cancel`,
       {
         method: "PUT",
         headers: {
@@ -46,7 +47,7 @@ function OrderHistory() {
     async function fetchOrders() {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/orders",
+          "${API_URL}/api/orders",
           {
             headers: {
               Authorization: `Bearer ${token}`

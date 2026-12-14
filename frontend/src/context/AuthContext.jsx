@@ -1,5 +1,6 @@
 
 import { createContext, useContext, useState } from "react";
+import API_URL from "../api";
 
 const AuthContext = createContext();
 
@@ -16,7 +17,7 @@ export function AuthProvider({ children }) {
   // Register user
   const register = async (name, email, password) => {
     const response = await fetch(
-      "http://localhost:5000/api/register",
+      "${API_URL}/api/register",
       {
         method: "POST",
         headers: {
@@ -38,7 +39,7 @@ export function AuthProvider({ children }) {
   // Login user
   const login = async (email, password) => {
     const response = await fetch(
-      "http://localhost:5000/api/login",
+      "${API_URL}/api/login",
       {
         method: "POST",
         headers: {

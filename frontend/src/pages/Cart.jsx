@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import API_URL from "../api";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 
@@ -27,7 +28,7 @@ function Cart() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/orders",
+        "${API_URL}/api/orders",
         {
           method: "POST",
           headers: {

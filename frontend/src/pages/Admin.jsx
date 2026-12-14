@@ -1,4 +1,5 @@
 import { useAuth } from "../context/AuthContext";
+import API_URL from "../api";
 import { useEffect, useState } from "react";
 
 function Admin() {
@@ -22,7 +23,7 @@ function Admin() {
   const fetchProducts = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/products"
+        "${API_URL}/api/products"
       );
 
       if (!response.ok) {
@@ -81,8 +82,8 @@ function Admin() {
 
     try {
       const url = editingId
-        ? `http://localhost:5000/api/products/${editingId}`
-        : "http://localhost:5000/api/products";
+        ? `${API_URL}/api/products/${editingId}`
+        : "${API_URL}/api/products";
 
       const response = await fetch(url, {
         method: editingId ? "PUT" : "POST",
@@ -127,7 +128,7 @@ function Admin() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/products/${id}`,
+        `${API_URL}/api/products/${id}`,
         {
           method: "DELETE",
           headers: {

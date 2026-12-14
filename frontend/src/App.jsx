@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { Routes, Route, Link } from "react-router-dom";
 import Account from "./pages/Account";
 import OrderHistory from "./pages/OrderHistory";
+import API_URL from "./api";
 import Navbar from "./components/navbar";
 import Cart from "./pages/Cart";
 import ProductDetails from "./pages/ProductDetails";
@@ -39,7 +40,7 @@ function Home({ searchTerm }) {
         }
 
         const response = await fetch(
-          `http://localhost:5000/api/products?${params.toString()}`
+          `${API_URL}/api/products?${params.toString()}`
         );
 
         if (!response.ok) {
